@@ -1,0 +1,47 @@
+{
+  "rules": {
+    "ornaments": {
+      ".read": true,
+      "$ornamentId": {
+        ".write": "auth != null && ((!data.exists() && newData.child('owner').val() == auth.uid) || (data.exists() && data.child('owner').val() == auth.uid))",
+        ".validate": "newData.hasChildren(['shape', 'color', 'texture', 'pattern', 'patternColor', 'message', 'author', 'x', 'y', 'owner', 'createdAt'])",
+        "shape": {
+          ".validate": "newData.isString() && (newData.val() == 'ball' || newData.val() == 'star' || newData.val() == 'icicle' || newData.val() == 'heart' || newData.val() == 'bell' || newData.val() == 'gingerbread')"
+        },
+        "color": {
+          ".validate": "newData.isString() && newData.val().matches(/^#[0-9a-fA-F]{6}$/)"
+        },
+        "texture": {
+          ".validate": "newData.isString() && (newData.val() == 'gloss' || newData.val() == 'matte' || newData.val() == 'metallic')"
+        },
+        "pattern": {
+          ".validate": "newData.isString() && (newData.val() == 'none' || newData.val() == 'snow' || newData.val() == 'stripes' || newData.val() == 'dots' || newData.val() == 'zigzag')"
+        },
+        "patternColor": {
+          ".validate": "newData.isString() && newData.val().matches(/^#[0-9a-fA-F]{6}$/)"
+        },
+        "message": {
+          ".validate": "newData.isString() && newData.val().length <= 200"
+        },
+        "author": {
+          ".validate": "newData.isString() && newData.val().length <= 40"
+        },
+        "x": {
+          ".validate": "newData.isNumber() && newData.val() >= -82 && newData.val() <= 542"
+        },
+        "y": {
+          ".validate": "newData.isNumber() && newData.val() >= -18 && newData.val() <= 558"
+        },
+        "owner": {
+          ".validate": "newData.isString() && newData.val() == auth.uid"
+        },
+        "createdAt": {
+          ".validate": "newData.isNumber() && newData.val() >= 0"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    }
+  }
+}
